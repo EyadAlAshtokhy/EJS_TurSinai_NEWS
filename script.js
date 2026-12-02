@@ -1,20 +1,18 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // تحديث السنة تلقائياً
     const yearElement = document.getElementById("current-year");
 
     if (yearElement) {
         yearElement.textContent = new Date().getFullYear();
     }
 
-    // تحميل بيانات الموقع
     async function loadWebsiteData() {
         try {
             const response = await fetch("data.json");
 
             if (!response.ok) {
-                throw new Error("تعذر تحميل ملف البيانات");
+                throw new Error("تعذر تحميل البيانات");
             }
 
             const data = await response.json();
@@ -27,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
             displayBulletins(bulletins);
 
         } catch (error) {
-            console.error("Website Error:", error);
+            console.error(error);
 
             document.getElementById("news-container").innerHTML =
                 '<p class="loading-message">تعذر تحميل الأخبار حاليًا.</p>';
@@ -40,29 +38,41 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // التحقق من مسار الصورة
+    // التحقق من روابط الصور المحلية والخارجية
     function safeImagePath(value) {
         if (typeof value !== "string") return "";
 
-        if (!/^images\/[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp)$/i.test(value)) {
+        if (/^images\/[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp)$/i.test(value)) {
+            return value;
+        }
+
+        try {
+            const url = new URL(value);
+
+            if (
+                url.protocol === "https:" &&
+                (url.hostname === "fbcdn.net" ||
+                 url.hostname.endsWith(".fbcdn.net"))
+            ) {
+                return url.href;
+            }
+        } catch (error) {
             return "";
         }
 
-        return value;
+        return "";
     }
 
-    // التحقق من مسار الفيديو
+    // التحقق من الفيديوهات
     function safeVideoPath(value) {
         if (typeof value !== "string") return "";
 
-        if (!/^videos\/[a-zA-Z0-9._-]+\.mp4$/i.test(value)) {
-            return "";
-        }
-
-        return value;
+        return /^videos\/[a-zA-Z0-9._-]+\.mp4$/i.test(value)
+            ? value
+            : "";
     }
 
-    // حماية النصوص المعروضة
+    // حماية النصوص
     function escapeHTML(value) {
         return String(value ?? "").replace(/[&<>"']/g, character => ({
             "&": "&amp;",
@@ -73,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
         })[character]);
     }
 
-    // تجهيز معرض صور الخبر
+    // إنشاء معرض الصور
     function createSlider(images, sliderId, title) {
 
         const validImages = Array.isArray(images)
@@ -92,22 +102,20 @@ document.addEventListener("DOMContentLoaded", () => {
             return `
                 <div class="image-slider">
                     <img class="slider-image"
-                         src="${validImages[0]}"
-                         alt="${escapeHTML(title)}"
-                         loading="lazy">
+                         src="${escapeHTML(validImages[0])}"
+                         alt="${escapeHTML(title)}">
                 </div>
             `;
         }
 
         return `
-            <div class="image-slider" data-slider="${sliderId}"
-                 data-images='${JSON.stringify(validImages)}'
-                 data-title="${escapeHTML(title)}">
+            <div class="image-slider"
+                 data-slider="${sliderId}"
+                 data-images="${encodeURIComponent(JSON.stringify(validImages))}">
 
                 <img class="slider-image"
-                     src="${validImages[0]}"
-                     alt="${escapeHTML(title)}"
-                     loading="lazy">
+                     src="${escapeHTML(validImages[0])}"
+                     alt="${escapeHTML(title)}">
 
                 <button class="slider-arrow slider-prev"
                         type="button"
@@ -139,7 +147,9 @@ document.addEventListener("DOMContentLoaded", () => {
             let images;
 
             try {
-                images = JSON.parse(slider.dataset.images);
+                images = JSON.parse(
+                    decodeURIComponent(slider.dataset.images)
+                );
             } catch {
                 return;
             }
@@ -153,16 +163,12 @@ document.addEventListener("DOMContentLoaded", () => {
             let timer;
 
             function showImage(index) {
-
                 currentIndex = (index + images.length) % images.length;
 
                 imageElement.src = images[currentIndex];
 
                 dots.forEach((dot, dotIndex) => {
-                    dot.classList.toggle(
-                        "active",
-                        dotIndex === currentIndex
-                    );
+                    dot.classList.toggle("active", dotIndex === currentIndex);
                 });
             }
 
@@ -191,24 +197,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
             });
 
-            // إيقاف الحركة مؤقتاً عند مرور المؤشر
-            slider.addEventListener("mouseenter", () => {
-                clearInterval(timer);
-            });
-
+            slider.addEventListener("mouseenter", () => clearInterval(timer));
             slider.addEventListener("mouseleave", startTimer);
 
             startTimer();
-
         });
     }
 
-    // عرض أحدث خبر فقط
+    // أحدث خبر
     function displayLatestNews(news) {
 
         const container = document.getElementById("news-container");
 
-        if (news.length === 0) {
+        if (!news.length) {
             container.innerHTML =
                 '<p class="loading-message">لا توجد أخبار منشورة حاليًا.</p>';
             return;
@@ -241,18 +242,17 @@ document.addEventListener("DOMContentLoaded", () => {
         initializeSliders();
     }
 
-    // عرض الأخبار القديمة في الأرشيف
+    // الأرشيف: جميع الأخبار ما عدا الأحدث
     function displayArchive(news) {
 
         const container = document.getElementById("archive-container");
-
         const oldNews = news.slice(1);
 
-        if (oldNews.length === 0) {
+        if (!oldNews.length) {
             container.innerHTML = `
                 <div class="archive-empty">
-                    <h3>الأرشيف في انتظار أخبارنا القادمة</h3>
-                    <p>عند نشر أخبار جديدة، ستظهر الأخبار السابقة هنا تلقائيًا.</p>
+                    <h3>أرشيف نبض المدرسة</h3>
+                    <p>ستظهر الأخبار السابقة هنا تلقائيًا.</p>
                 </div>
             `;
             return;
@@ -285,12 +285,12 @@ document.addEventListener("DOMContentLoaded", () => {
         initializeSliders();
     }
 
-    // عرض النشرات المصورة
+    // النشرات المصورة
     function displayBulletins(bulletins) {
 
         const container = document.getElementById("bulletins-container");
 
-        if (bulletins.length === 0) {
+        if (!bulletins.length) {
             container.innerHTML =
                 '<p class="loading-message">ستظهر النشرات المصورة هنا قريبًا.</p>';
             return;
@@ -305,7 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     ${video ? `
                         <video controls preload="metadata">
-                            <source src="${video}" type="video/mp4">
+                            <source src="${escapeHTML(video)}" type="video/mp4">
                             متصفحك لا يدعم تشغيل الفيديو.
                         </video>
                     ` : `
@@ -330,11 +330,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 </article>
             `;
-
         }).join("");
     }
 
-    // تشغيل الموقع
     loadWebsiteData();
 
 });
