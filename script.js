@@ -38,29 +38,13 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // التحقق من روابط الصور المحلية والخارجية
+    // التحقق من مسارات الصور المحلية على GitHub
     function safeImagePath(value) {
         if (typeof value !== "string") return "";
 
-        if (/^images\/[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp)$/i.test(value)) {
-            return value;
-        }
-
-        try {
-            const url = new URL(value);
-
-            if (
-                url.protocol === "https:" &&
-                (url.hostname === "fbcdn.net" ||
-                 url.hostname.endsWith(".fbcdn.net"))
-            ) {
-                return url.href;
-            }
-        } catch (error) {
-            return "";
-        }
-
-        return "";
+        return /^images\/[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp)$/i.test(value)
+            ? value
+            : "";
     }
 
     // التحقق من الفيديوهات
@@ -110,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         return `
             <div class="image-slider"
-                 data-slider="${sliderId}"
+                 data-slider="${escapeHTML(sliderId)}"
                  data-images="${encodeURIComponent(JSON.stringify(validImages))}">
 
                 <img class="slider-image"
@@ -143,6 +127,9 @@ document.addEventListener("DOMContentLoaded", () => {
     function initializeSliders() {
 
         document.querySelectorAll("[data-slider]").forEach(slider => {
+
+            if (slider.dataset.initialized === "true") return;
+            slider.dataset.initialized = "true";
 
             let images;
 
