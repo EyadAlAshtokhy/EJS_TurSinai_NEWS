@@ -432,6 +432,8 @@ a {
     margin: auto;
 }
 
+/* بطاقات مشرفي اللجنة الإعلامية */
+
 .supervisor-card {
     background: #f8f9fb;
     border: 1px solid var(--border);
@@ -454,6 +456,59 @@ a {
 .supervisor-card p {
     color: var(--muted);
     font-size: 13px;
+}
+
+/* بطاقة مشرفة التوكاتسو المميزة */
+
+.tokatsu-supervisor {
+    grid-column: 1 / -1;
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto 12px;
+    padding: 35px 20px;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--secondary);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at top left, rgba(197,164,94,0.22), transparent 45%),
+        linear-gradient(135deg, #0b2340, #17436b);
+    box-shadow: 0 12px 32px rgba(11,35,64,0.16);
+    transition: 0.3s;
+}
+
+.tokatsu-supervisor:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 38px rgba(11,35,64,0.2);
+}
+
+.tokatsu-badge {
+    display: inline-block;
+    background: var(--secondary);
+    color: var(--primary-dark);
+    padding: 6px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.tokatsu-icon {
+    color: #e3c47e;
+    font-size: 42px;
+    margin: 12px 0 0;
+}
+
+.tokatsu-supervisor h3 {
+    color: #ffffff;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 5px 0 8px;
+}
+
+.tokatsu-supervisor p {
+    color: #e3c47e;
+    font-size: 15px;
+    font-weight: 700;
 }
 
 /* FOOTER */
@@ -533,6 +588,14 @@ a {
 @media (max-width: 520px) {
     .supervisors {
         grid-template-columns: 1fr;
+    }
+
+    .tokatsu-supervisor {
+        grid-column: 1;
+    }
+
+    .tokatsu-supervisor h3 {
+        font-size: 23px;
     }
 
     .hero p {
