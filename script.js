@@ -236,9 +236,14 @@
         (opts.share ? shareHTML() : "") +
       "</div>";
 
+    var note = item.note
+      ? '<p class="story-note">' + esc(item.note) + "</p>"
+      : "";
+
     return (
       '<article class="' + classes + '">' +
         '<div class="story-media">' + mediaHTML(item) + "</div>" +
+        note +
         body +
       "</article>"
     );

@@ -1307,3 +1307,24 @@ body { line-height: 1.82; }
 [data-archive-preview] { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 [data-archive-preview] .story:only-child { grid-column: span 2; }
 @media (max-width: 760px) { [data-archive-preview] .story:only-child { grid-column: auto; } }
+
+/* ---------- رسالة رسمية تحت الفيديو ---------- */
+.story-note {
+  margin: 0;
+  padding: 1rem 1.15rem 1.05rem;
+  background: #f8f5ec;
+  border-top: 1px solid var(--line);
+  border-inline-start: 3px solid var(--accent);
+  font-size: 0.92rem;
+  line-height: 1.95;
+  color: var(--body);
+}
+.story--feature .story-media { grid-column: 1; grid-row: 1; }
+.story--feature .story-note { grid-column: 1; grid-row: 2; }
+.story--feature .story-body { grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 780px) {
+  .story--feature .story-media,
+  .story--feature .story-note,
+  .story--feature .story-body { grid-column: 1; grid-row: auto; }
+  .story-note { font-size: 0.9rem; padding: 0.9rem 1rem; }
+}
