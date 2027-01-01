@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ejs-news.surge.sh/sitemap.xml
+Sitemap: https://eyadalashtokhy.github.io/EJS_TurSinai_NEWS/sitemap.xml

@@ -2,7 +2,7 @@
 
 موقع اللجنة الإعلامية بالمدارس المصرية اليابانية بطور سيناء.
 
-اللينك: https://ejs-news.surge.sh
+اللينك: https://eyadalashtokhy.github.io/EJS_TurSinai_NEWS
 (ونفس الملفات بتشتغل على GitHub Pages من غير أي تعديل)
 
 ## الصفحات
@@ -53,7 +53,7 @@ news: [
 - بعد أي تعديل: ارفع الملفات على الريبو، والصفحة بتتحدث لوحدها في خلال دقيقة.
 - صور المشاركة على واتساب/فيسبوك: `images/og-image.jpg`، والأيقونة: `favicon.svg`.
 - `robots.txt` و `sitemap.xml` موجودين، وفي كل صفحة بيانات منظمة (JSON-LD) و canonical.
-- لو الموقع اتنقل لدومين تاني، غيّر `https://ejs-news.surge.sh` في: `sitemap.xml` و `robots.txt` و canonical/og:url في الصفحات.
+- لو الموقع اتنقل لدومين تاني، غيّر `https://eyadalashtokhy.github.io/EJS_TurSinai_NEWS` في: `sitemap.xml` و `robots.txt` و canonical/og:url في الصفحات.
 
 ## الهوية البصرية
 
