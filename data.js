@@ -3,9 +3,11 @@
    ------------------------------------------------------------
    عدّل المحتوى من هنا فقط، من غير ما تلمس باقي الملفات.
 
+   ticker    : الشريط المتحرك فوق (٣ عناصر)
    news      : الأخبار الحالية (الخبر الأحدث يكون فوق)
    archive   : أخبار قديمة اتحركت من «أخبار المدرسة» للأرشيف
    bulletins : النشرات المصورة (فيديو + عنوان + اسم المقدم)
+   academic  : الركن الأكاديمي (الصفوف والمواد والمصادر)
 
    في كل خبر:
    - category : التصنيف اللي بيظهر على الكارت (فيديو / فعاليات / رياضة ...)
@@ -22,6 +24,25 @@ window.SITE_DATA = {
   school: "المدارس المصرية اليابانية – طور سيناء",
   hashtags: ["#نبض_المدرسة", "#EJS_TUR_SINAI", "#اللجنة_الإعلامية"],
 
+  /* ---------- الشريط المتحرك (٣ عناصر) ---------- */
+  ticker: [
+    {
+      label: "آخر خبر",
+      text: "الكبسولة الزمنية.. طلابنا بعتوا رسايلهم للمستقبل",
+      href: "news.html"
+    },
+    {
+      label: "الأرشيف",
+      text: "فعاليات ديسمبر ودوري الفصول — الصور كاملة",
+      href: "archive.html"
+    },
+    {
+      label: "الركن الأكاديمي",
+      text: "كتب أولى ابتدائي → تالتة إعدادي + نماذج استرشادية",
+      href: "academic.html"
+    }
+  ],
+
   /* ---------- فريق الإشراف ---------- */
   supervisors: [
     {
@@ -37,16 +58,19 @@ window.SITE_DATA = {
   /* ---------- الأخبار الحالية ---------- */
   news: [
     {
-      title: "مجلس طلاب المدرسة.. «من نحن؟ فلنترك بصمتنا»",
-      category: "فيديو",
+      title:
+        "هل أنتم مستعدون للسفر عبر الزمن؟.. حدث استثنائي يطرق أبواب مدرستنا هذا الشهر!",
+      category: "فعاليات",
       dateISO: "2027-01-01",
       date: "يناير 2027",
       description:
-        "ريل من إعداد طلاب المرحلة الإعدادية: البرامج الانتخابية، ثم فرز الأصوات، وجلسة نقاش القيادات المنتخبة، ولقطات من إنشاء منصة «من نحن» وبوابة الطالب.",
-      alt: "مجلس طلاب المدرسة — من نحن؟ فلنترك بصمتنا",
-      video: "videos/council-reel.mp4",
-      poster: "images/council-poster.jpg",
-      images: []
+        "«الكبسولة الزمنية» (Time Capsule): طلابنا كتبوا رسايل وأمنيات للمستقبل، ودفنوها في رحاب المدرسة ليفتحها الجيل اللي بعدهم. صور من الفعالية.",
+      alt: "فعالية الكبسولة الزمنية في المدرسة",
+      images: [
+        "images/capsule-1.jpeg",
+        "images/capsule-2.jpeg",
+        "images/capsule-3.jpeg"
+      ]
     }
   ],
 
@@ -84,5 +108,119 @@ window.SITE_DATA = {
   ],
 
   /* ---------- النشرات المصورة ---------- */
-  bulletins: []
+  bulletins: [],
+
+  /* ---------- الركن الأكاديمي ---------- */
+  academic: {
+    intro:
+      "كل كتب الوزارة من أولى ابتدائي لتالتة إعدادي في مكان واحد — ومعاها أهم مصادر المذاكرة. " +
+      "المدرسة مدارس لغات، فـ Math و Science بالإنجليزي، ومواد العربي بالعربي.",
+
+    /* الكتب: كل صف له صفحة فيها كل مواده */
+    grades: [
+      {
+        id: "p1", label: "الصف الأول الابتدائي", short: "أولى ابتدائي", stage: "ابتدائي",
+        url: "https://www.trackademi.com/books/primary-1",
+        subjects: ["اللغة العربية", "Mathematics", "English", "Discover", "التربية الدينية", "القيم واحترام الآخر", "ICT", "المهارات المهنية"]
+      },
+      {
+        id: "p2", label: "الصف الثاني الابتدائي", short: "تانية ابتدائي", stage: "ابتدائي",
+        url: "https://www.trackademi.com/books/primary-2",
+        subjects: ["اللغة العربية", "Mathematics", "English", "Discover", "التربية الدينية", "القيم واحترام الآخر", "ICT", "المهارات المهنية"]
+      },
+      {
+        id: "p3", label: "الصف الثالث الابتدائي", short: "تالتة ابتدائي", stage: "ابتدائي",
+        url: "https://www.trackademi.com/books/primary-3",
+        subjects: ["اللغة العربية", "Mathematics", "English", "Discover", "التربية الدينية", "القيم واحترام الآخر", "ICT", "المهارات المهنية"]
+      },
+      {
+        id: "p4", label: "الصف الرابع الابتدائي", short: "رابعة ابتدائي", stage: "ابتدائي",
+        url: "https://www.trackademi.com/books/primary-4",
+        subjects: ["اللغة العربية", "Mathematics", "Science", "English", "الدراسات الاجتماعية", "التربية الدينية", "ICT", "المهارات المهنية"]
+      },
+      {
+        id: "p5", label: "الصف الخامس الابتدائي", short: "خامسة ابتدائي", stage: "ابتدائي",
+        url: "https://www.trackademi.com/books/primary-5",
+        subjects: ["اللغة العربية", "Mathematics", "Science", "English", "الدراسات الاجتماعية", "التربية الدينية", "ICT", "المهارات المهنية"]
+      },
+      {
+        id: "p6", label: "الصف السادس الابتدائي", short: "سادسة ابتدائي", stage: "ابتدائي",
+        url: "https://www.trackademi.com/books/primary-6",
+        subjects: ["اللغة العربية", "Mathematics", "Science", "English", "الدراسات الاجتماعية", "التربية الدينية", "ICT", "المهارات المهنية"],
+        extra: [
+          { label: "كتب سادسة ابتدائي — ماث", url: "https://www.trackademi.com/books/primary-6/maths" },
+          { label: "كتب سادسة ابتدائي — ساينس", url: "https://www.trackademi.com/books/primary-6/science" },
+          { label: "كتب سادسة ابتدائي — عربي", url: "https://www.trackademi.com/books/primary-6/arabic" }
+        ]
+      },
+      {
+        id: "m1", label: "الصف الأول الإعدادي", short: "أولى إعدادي", stage: "إعدادي",
+        url: "https://www.trackademi.com/books/prep-1",
+        subjects: ["اللغة العربية", "Mathematics", "Science", "English", "الدراسات الاجتماعية", "اللغة الفرنسية", "التربية الدينية", "ICT", "المهارات المهنية"]
+      },
+      {
+        id: "m2", label: "الصف الثاني الإعدادي", short: "تانية إعدادي", stage: "إعدادي",
+        url: "https://www.trackademi.com/books/prep-2",
+        subjects: ["اللغة العربية", "Mathematics", "Science", "English", "الدراسات الاجتماعية", "اللغة الفرنسية", "التربية الدينية", "ICT", "المهارات المهنية"]
+      },
+      {
+        id: "m3", label: "الصف الثالث الإعدادي", short: "تالتة إعدادي", stage: "إعدادي",
+        url: "https://www.trackademi.com/books/prep-3",
+        subjects: ["اللغة العربية", "Mathematics", "Science", "English", "الدراسات الاجتماعية", "اللغة الفرنسية", "التربية الدينية", "ICT", "المهارات المهنية"],
+        highlight: true,
+        extra: [
+          { label: "كتب تالتة إعدادي — عربي", url: "https://www.trackademi.com/books/prep-3/arabic" },
+          { label: "كتب تالتة إعدادي — إنجليزي", url: "https://www.trackademi.com/books/prep-3/english" },
+          { label: "كتب تالتة إعدادي — ماث", url: "https://www.trackademi.com/books/prep-3/maths" },
+          { label: "كتب تالتة إعدادي — ساينس", url: "https://www.trackademi.com/books/prep-3/science" },
+          { label: "كتب تالتة إعدادي — دراسات", url: "https://www.trackademi.com/books/prep-3/social-studies" }
+        ]
+      }
+    ],
+
+    /* نماذج الامتحانات — أهم حاجة لتالتة إعدادي */
+    exams: {
+      title: "النماذج الاسترشادية — تالتة إعدادي",
+      desc:
+        "نماذج وزارة التربية والتعليم الاسترشادية للشهادة الإعدادية، مجمّعة مادة مادة ومعاها ملف الإجابات. " +
+        "ابدأ بالنماذج وبعدين صحّح على الحل.",
+      links: [
+        { label: "كل النماذج الاسترشادية (الترم الأول)", url: "https://edu.natega4dk.net/namazeg/term-1", meta: "١١ مادة · ١٨٦ نموذج + الحل" },
+        { label: "آخر ٤ نماذج في كل مادة", url: "https://edu.natega4dk.net/akher-4-namazeg", meta: "أحدث إصدارات الوزارة" },
+        { label: "تجميعات قناة مدرستنا", url: "https://edu.natega4dk.net/madrastna", meta: "نماذج + ملازم + امتحانات" }
+      ]
+    },
+
+    /* مصادر المذاكرة */
+    sources: [
+      {
+        title: "المكتبة الإلكترونية لوزارة التربية والتعليم",
+        desc: "الكتب المدرسية الرسمية لكل الصفوف بصيغة PDF، من الوزارة مباشرة.",
+        url: "https://studentbooks.moe.gov.eg/",
+        tag: "رسمي"
+      },
+      {
+        title: "كتب الوزارة لكل الصفوف — تراك أديمي",
+        desc: "٢٩٥ كتاب من رياض الأطفال لتالتة ثانوي، بالعربي ونسخ مدارس اللغات.",
+        url: "https://www.trackademi.com/books",
+        tag: "كتب"
+      },
+      {
+        title: "نتيجة نت — مصادر تعليمية",
+        desc: "نماذج استرشادية وملازم وامتحانات مجمّعة لكل الصفوف، وبتتحدّث باستمرار.",
+        url: "https://edu.natega4dk.net/",
+        tag: "مذاكرة"
+      },
+      {
+        title: "وزارة التربية والتعليم والتعليم الفني",
+        desc: "القرارات والمناهج والمواعيد الرسمية للعام الدراسي.",
+        url: "https://moe.gov.eg",
+        tag: "رسمي"
+      }
+    ],
+
+    note:
+      "إحنا مش بنستضيف ملفات الكتب على الموقع — بنوجّهك للمصدر الرسمي اللي بيحدّث الكتب كل عام، " +
+      "عشان يوصلك آخر إصدار دايمًا."
+  }
 };

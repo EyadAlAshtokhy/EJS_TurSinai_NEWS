@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>نبض المدرسة | اللجنة الإعلامية — المدارس المصرية اليابانية بطور سيناء</title>
   <meta name="description" content="المنصة الإعلامية للمدارس المصرية اليابانية بطور سيناء: أخبار المدرسة، النشرات المصورة، والأرشيف الإعلامي.">
-  <meta name="theme-color" content="#0b1f1c">
+  <meta name="theme-color" content="#06222f">
 
   <link rel="canonical" href="https://ejs-news.surge.sh/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -65,10 +65,13 @@
       <a href="news.html" data-nav="news">أخبار المدرسة</a>
       <a href="bulletins.html" data-nav="bulletins">النشرات المصورة</a>
       <a href="archive.html" data-nav="archive">الأرشيف</a>
+      <a href="academic.html" data-nav="academic">الركن الأكاديمي</a>
       <a href="about.html" data-nav="about">عن اللجنة</a>
     </nav>
   </div>
 </header>
+
+<div class="ticker" data-ticker hidden></div>
 
 <main id="main">
 
@@ -171,6 +174,48 @@
     </div>
   </section>
 
+  <!-- بين الصورة والكلام -->
+  <section class="section">
+    <div class="container swap" data-swap>
+      <div class="swap-media">
+        <img src="images/capsule-2.jpeg" alt="لقطات من فعالية الكبسولة الزمنية" loading="lazy" decoding="async">
+      </div>
+      <div class="swap-text">
+        <p class="kicker">من قلب الحدث</p>
+        <h2>بنكتب الخبر.. وبنصوّره</h2>
+        <span class="swap-rule" aria-hidden="true"></span>
+        <p>
+          اللجنة الإعلامية بتغطي كل فعالية من أولها لآخرها: تصوير، وحوارات مع الطلاب
+          والمشرفين، ومونتاج، وخبر مكتوب بيفضل محفوظ في الأرشيف.
+        </p>
+        <a class="btn btn--outline" href="archive.html">شوف الفعاليات</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- الركن الأكاديمي -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="acad-teaser reveal">
+        <div>
+          <p class="kicker" style="color:#9fd8e8">الركن الأكاديمي</p>
+          <h2>كتبك ومصادرك في مكان واحد</h2>
+          <p>من أولى ابتدائي لتالتة إعدادي: كتب الوزارة لكل المواد، ونماذج استرشادية لتالتة إعدادي، ومصادر مذاكرة موثوقة.</p>
+          <div class="acad-stats" data-academic-teaser></div>
+          <a class="btn btn--primary" href="academic.html" style="margin-top:1.3rem">افتح الركن الأكاديمي</a>
+        </div>
+        <div class="acad-teaser-art" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 24h34a10 10 0 0 1 10 10v62a8 8 0 0 0-8-8H12V24Z"/>
+            <path d="M108 24H74a10 10 0 0 0-10 10v62a8 8 0 0 1 8-8h36V24Z"/>
+            <path d="M60 34v62" opacity=".55"/>
+            <path d="M24 42h20M24 56h20M76 42h20M76 56h20" opacity=".45"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- من نحن -->
   <section class="section section--paper">
     <div class="container about-grid">
@@ -210,6 +255,7 @@
           <a href="news.html">أخبار المدرسة</a>
           <a href="bulletins.html">النشرات المصورة</a>
           <a href="archive.html">الأرشيف</a>
+          <a href="academic.html">الركن الأكاديمي</a>
           <a href="about.html">عن اللجنة</a>
         </nav>
       </div>

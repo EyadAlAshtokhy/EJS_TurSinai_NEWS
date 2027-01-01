@@ -355,7 +355,8 @@
   function renderArchivePreview() {
     var host = $("[data-archive-preview]");
     if (!host) return;
-    var items = ARCHIVE.slice(0, 3);
+    var newsTitles = NEWS.map(function (n) { return n.title; });
+    var items = ARCHIVE.filter(function (a) { return newsTitles.indexOf(a.title) === -1; }).slice(0, 3);
     if (!items.length) { host.innerHTML = ""; return; }
     host.innerHTML = items.map(function (item) {
       return storyHTML(item, {});
@@ -555,6 +556,188 @@
     });
   }
 
+  /* ---------- الشريط المتحرك ---------- */
+  function renderTicker() {
+    var host = $("[data-ticker]");
+    if (!host) return;
+    var items = Array.isArray(DATA.ticker) ? DATA.ticker : [];
+    if (items.length < 2) { host.hidden = true; return; }
+
+    var track = items.map(function (it, i) {
+      return '<a class="ticker-item' + (i === 0 ? " is-active" : "") + '" href="' + esc(it.href || "#") + '">' +
+        '<span class="ticker-label">' + esc(it.label || "") + "</span>" +
+        '<span class="ticker-text">' + esc(it.text || "") + "</span>" +
+        '<span class="ticker-go" aria-hidden="true">←</span>' +
+      "</a>";
+    }).join("");
+
+    var dots = items.map(function (it, i) {
+      return '<button class="ticker-dot" type="button" aria-label="' + esc(it.label || "") +
+        '" aria-current="' + (i === 0 ? "true" : "false") + '" data-tickdot="' + i + '"></button>';
+    }).join("");
+
+    host.innerHTML =
+      '<div class="container">' +
+        '<div class="ticker-track">' + track + "</div>" +
+        '<div class="ticker-dots">' + dots + "</div>" +
+      "</div>" +
+      '<div class="ticker-line"><i></i></div>';
+    host.hidden = false;
+
+    var nodes = $all(".ticker-item", host);
+    var buttons = $all(".ticker-dot", host);
+    var bar = $(".ticker-line i", host);
+    var idx = 0, timer = null, paused = false;
+    var DELAY = 5200;
+
+    function paint(i) {
+      idx = ((i % nodes.length) + nodes.length) % nodes.length;
+      nodes.forEach(function (n, k) {
+        n.classList.toggle("is-active", k === idx);
+        n.setAttribute("aria-hidden", k === idx ? "false" : "true");
+      });
+      buttons.forEach(function (b, k) {
+        b.setAttribute("aria-current", k === idx ? "true" : "false");
+      });
+      if (bar) {
+        bar.style.transition = "none";
+        bar.style.width = "0%";
+        if (!reduceMotion) {
+          void bar.offsetWidth;
+          bar.style.transition = "width " + DELAY + "ms linear";
+          bar.style.width = "100%";
+        }
+      }
+    }
+
+    function stop() { if (timer) { window.clearInterval(timer); timer = null; } }
+    function start() {
+      stop();
+      if (reduceMotion) return;
+      timer = window.setInterval(function () { if (!paused) paint(idx + 1); }, DELAY);
+    }
+
+    host.addEventListener("mouseenter", function () { paused = true; });
+    host.addEventListener("mouseleave", function () { paused = false; });
+    host.addEventListener("focusin", function () { paused = true; });
+    host.addEventListener("focusout", function () { paused = false; });
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        paint(Number(b.getAttribute("data-tickdot")));
+        start();
+      });
+    });
+
+    paint(0);
+    start();
+  }
+
+  /* ---------- الركن الأكاديمي ---------- */
+  function renderAcademic() {
+    var acad = DATA.academic || {};
+    var grades = Array.isArray(acad.grades) ? acad.grades : [];
+
+    var intro = $("[data-academic-intro]");
+    if (intro && acad.intro) intro.textContent = acad.intro;
+
+    var grid = $("[data-academic-grades]");
+    if (grid && grades.length) {
+      grid.innerHTML = grades.map(function (g) {
+        var subjects = (g.subjects || []).map(function (sub) {
+          var latin = /^[A-Za-z0-9 ()]+$/.test(sub);
+          return "<li" + (latin ? ' class="latin"' : "") + ">" + esc(sub) + "</li>";
+        }).join("");
+        var extra = Array.isArray(g.extra) && g.extra.length
+          ? '<div class="grade-extra">' + g.extra.map(function (x) {
+              return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.label) + "</a>";
+            }).join("") + "</div>"
+          : "";
+        return '<article class="grade reveal' + (g.highlight ? " grade--hot" : "") + '">' +
+          '<span class="grade-stage">' + esc(g.stage || "") + "</span>" +
+          "<h3>" + esc(g.label) + "</h3>" +
+          '<ul class="grade-subjects">' + subjects + "</ul>" +
+          extra +
+          '<a class="btn btn--outline" href="' + esc(g.url) + '" target="_blank" rel="noopener">كتب الصف كاملة ←</a>' +
+        "</article>";
+      }).join("");
+    }
+
+    var exams = $("[data-academic-exams]");
+    if (exams && acad.exams) {
+      exams.innerHTML =
+        "<div><h2>" + esc(acad.exams.title) + "</h2><p>" + esc(acad.exams.desc) + "</p></div>" +
+        '<div class="exam-links">' + (acad.exams.links || []).map(function (l) {
+          return '<a class="exam-link" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
+            "<b>" + esc(l.label) + "</b>" +
+            (l.meta ? "<small>" + esc(l.meta) + "</small>" : "") +
+          "</a>";
+        }).join("") + "</div>";
+    }
+
+    var sources = $("[data-academic-sources]");
+    if (sources) {
+      sources.innerHTML = (acad.sources || []).map(function (src) {
+        return '<a class="source reveal" href="' + esc(src.url) + '" target="_blank" rel="noopener">' +
+          '<span class="source-tag' + (src.tag === "رسمي" ? " source-tag--official" : "") + '">' +
+            esc(src.tag || "مصدر") + "</span>" +
+          "<h3>" + esc(src.title) + "</h3>" +
+          "<p>" + esc(src.desc) + "</p>" +
+        "</a>";
+      }).join("");
+    }
+
+    var note = $("[data-academic-note]");
+    if (note && acad.note) note.textContent = acad.note;
+
+    var teaser = $("[data-academic-teaser]");
+    if (teaser) {
+      teaser.innerHTML =
+        '<div class="acad-stat"><b>' + grades.length + "</b><span>صفوف من أولى ابتدائي لتالتة إعدادي</span></div>" +
+        '<div class="acad-stat"><b>186</b><span>نموذج استرشادي لتالتة إعدادي</span></div>' +
+        '<div class="acad-stat"><b>' + (acad.sources || []).length + "</b><span>مصادر مذاكرة موثوقة</span></div>";
+    }
+  }
+
+  /* ---------- حركة مرتبطة بالتمرير ---------- */
+  function initMotion() {
+    var parallax = $all("[data-parallax]");
+    var swaps = $all("[data-swap]");
+    if (reduceMotion || (!parallax.length && !swaps.length)) return;
+
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var vh = window.innerHeight || 800;
+
+      parallax.forEach(function (el) {
+        var box = el.getBoundingClientRect();
+        if (box.bottom < -200 || box.top > vh + 200) return;
+        var p = (box.top + box.height / 2 - vh / 2) / vh;
+        el.style.setProperty("--py", (p * -26).toFixed(2) + "px");
+      });
+
+      swaps.forEach(function (el) {
+        var box = el.getBoundingClientRect();
+        if (box.bottom < -200 || box.top > vh + 200) return;
+        var p = Math.max(-1, Math.min(1, (box.top + box.height / 2 - vh / 2) / vh));
+        $all(".swap-media, .swap-text", el).forEach(function (part) {
+          part.style.setProperty("--sy", (p * -34).toFixed(2) + "px");
+        });
+      });
+    }
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+
   /* ---------- التشغيل ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
@@ -567,7 +750,10 @@
     renderHashtags();
     renderUpdated();
     renderYear();
+    renderTicker();
+    renderAcademic();
     initShare();
+    initMotion();
     initSliders(document);
     initReveal(document);
   });
