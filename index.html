@@ -1,229 +1,236 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نبض المدرسة | اللجنة الإعلامية — المدارس المصرية اليابانية بطور سيناء</title>
+  <meta name="description" content="المنصة الإعلامية للمدارس المصرية اليابانية بطور سيناء: أخبار المدرسة، النشرات المصورة، والأرشيف الإعلامي.">
+  <meta name="theme-color" content="#0b1f1c">
 
-    <title>نبض المدرسة | EJS TUR-SINAI</title>
-    <meta name="description" content="نبض المدرسة - المنصة الإعلامية للمدارس المصرية اليابانية بطور سيناء">
+  <link rel="canonical" href="https://ejs-news.surge.sh/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/school-logo.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="نبض المدرسة">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="نبض المدرسة | صوت المدرسة.. ونبض الحدث">
+  <meta property="og:description" content="المنصة الإعلامية للمدارس المصرية اليابانية بطور سيناء: أخبار المدرسة، النشرات المصورة، والأرشيف الإعلامي.">
+  <meta property="og:image" content="https://ejs-news.surge.sh/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://ejs-news.surge.sh/">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="images/council-poster.jpg" fetchpriority="high">
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "NewsMediaOrganization",
+    "name": "نبض المدرسة",
+    "alternateName": "EJS TUR-SINAI",
+    "url": "https://ejs-news.surge.sh/",
+    "logo": "https://ejs-news.surge.sh/images/school-logo.png",
+    "parentOrganization": {
+      "@type": "School",
+      "name": "المدارس المصرية اليابانية – طور سيناء"
+    }
+  }
+  </script>
 </head>
 
-<body>
+<body data-page="home">
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 
 <header class="site-header">
-    <div class="container header-content">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="images/school-logo.png" alt="شعار المدارس المصرية اليابانية" width="120" height="40">
+      <span class="brand-text">
+        <strong>نبض المدرسة</strong>
+        <small>EJS TUR-SINAI</small>
+      </span>
+    </a>
 
-        <a href="#home" class="brand">
-            <img src="images/school-logo.png"
-                 alt="شعار المدرسة"
-                 class="school-logo"
-                 onerror="this.style.display='none'">
+    <button class="nav-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
 
-            <div class="brand-text">
-                <h1>نبض المدرسة</h1>
-                <span>EJS TUR-SINAI</span>
-            </div>
-        </a>
-
-        <nav class="main-nav">
-            <a href="#home">الرئيسية</a>
-            <a href="#news">أخبار المدرسة</a>
-            <a href="#bulletins">النشرات المصورة</a>
-            <a href="#archive">الأرشيف</a>
-            <a href="#about">عن اللجنة</a>
-        </nav>
-
-    </div>
+    <nav class="nav" id="nav" aria-label="القائمة الرئيسية">
+      <a href="index.html" data-nav="home" aria-current="page">الرئيسية</a>
+      <a href="news.html" data-nav="news">أخبار المدرسة</a>
+      <a href="bulletins.html" data-nav="bulletins">النشرات المصورة</a>
+      <a href="archive.html" data-nav="archive">الأرشيف</a>
+      <a href="about.html" data-nav="about">عن اللجنة</a>
+    </nav>
+  </div>
 </header>
 
-<main>
+<main id="main">
 
-    <!-- HERO -->
-
-    <section class="hero" id="home">
-        <div class="container hero-content">
-
-            <span class="hero-label">المنصة الإعلامية المدرسية</span>
-
-            <h2>
-                صوت المدرسة...
-                <span>ونبض الحدث</span>
-            </h2>
-
-            <p>
-                نرصد أخبار مدرستنا، ونوثّق إنجازات طلابنا،
-                وننقل إليكم أبرز الفعاليات والأنشطة المدرسية.
-            </p>
-
-            <a href="#news" class="hero-button">اكتشف أخبارنا</a>
-
+  <!-- الهيرو -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">اللجنة الإعلامية · المرحلة الإعدادية</p>
+        <h1>صوت المدرسة..<span>ونبض الحدث</span></h1>
+        <p class="hero-lead">
+          نرصد أخبار مدرستنا، ونوثّق إنجازات طلابنا، وننقل إليكم أبرز الفعاليات
+          والأنشطة المدرسية.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="news.html">آخر الأخبار</a>
+          <a class="btn btn--ghost" href="about.html">عن اللجنة</a>
         </div>
-    </section>
+      </div>
 
-    <!-- INTRO -->
+      <a class="hero-card" data-hero-card href="news.html" aria-label="آخر خبر"></a>
+    </div>
+  </section>
 
-    <section class="intro section" id="about">
-        <div class="container">
-
-            <div class="section-heading">
-                <span>من نحن؟</span>
-                <h2>نبض المدرسة الإعلامي</h2>
-            </div>
-
-            <p class="intro-text">
-                نحن اللجنة الإعلامية بالمدارس المصرية اليابانية
-                بطور سيناء، نعمل على تغطية الأنشطة والفعاليات
-                المدرسية بصورة متميزة، ونسعى لتنمية مهارات الطلاب
-                في التصوير وكتابة الأخبار والإلقاء الصحفي والمونتاج،
-                وتعزيز روح العمل الجماعي والإبداع.
-            </p>
-
+  <!-- أحدث الأخبار -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <p class="kicker">آخر المستجدات</p>
+          <h2>أحدث أخبار المدرسة</h2>
         </div>
-    </section>
+        <a class="btn btn--outline" href="news.html">كل الأخبار</a>
+      </div>
 
-    <!-- NEWS -->
+      <div class="stories" data-news-list></div>
+    </div>
+  </section>
 
-    <section class="news-section section" id="news">
-        <div class="container">
+  <!-- أقسام الموقع -->
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">تصفّح الموقع</p>
+        <h2>أقسام المنصة</h2>
+        <p>كل قسم في صفحة مستقلة، عشان توصل للي محتاجه بسرعة.</p>
+      </div>
 
-            <div class="section-heading">
-                <span>آخر المستجدات</span>
-                <h2>أحدث أخبار المدرسة</h2>
-                <p>تعرف على أحدث أخبار وفعاليات مدرستنا.</p>
-            </div>
+      <div class="tiles">
+        <a class="tile reveal" href="news.html">
+          <span class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v11a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5Z"/><path d="M8 9h6M8 12.5h6M8 16h4"/></svg>
+          </span>
+          <h3>أخبار المدرسة</h3>
+          <p>آخر الأخبار والفعاليات والأنشطة لحظة بلحظة.</p>
+          <span class="tile-go">افتح القسم ←</span>
+        </a>
 
-            <div id="news-container" class="news-container">
-                <p class="loading-message">جاري تحميل الأخبار...</p>
-            </div>
+        <a class="tile reveal" href="bulletins.html">
+          <span class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 9.2v5.6l4.6-2.8-4.6-2.8Z"/></svg>
+          </span>
+          <h3>النشرات المصورة</h3>
+          <p>نشراتنا الإعلامية اللي بيقدمها طلاب المدرسة.</p>
+          <span class="tile-go">افتح القسم ←</span>
+        </a>
 
+        <a class="tile reveal" href="archive.html">
+          <span class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z"/><path d="M3 5h18v3H3zM9.5 12h5"/></svg>
+          </span>
+          <h3>الأرشيف</h3>
+          <p>ذاكرة المدرسة: كل الأخبار والفعاليات السابقة.</p>
+          <span class="tile-go">افتح القسم ←</span>
+        </a>
+
+        <a class="tile reveal" href="about.html">
+          <span class="tile-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 7.2a2.8 2.8 0 0 1 0 5.4M17.5 19a4.6 4.6 0 0 0-2.2-3.9"/></svg>
+          </span>
+          <h3>عن اللجنة</h3>
+          <p>مين إحنا، وإيه اللي بنشتغل عليه، وفريق الإشراف.</p>
+          <span class="tile-go">افتح القسم ←</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- من الأرشيف -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <p class="kicker">ذاكرة المدرسة</p>
+          <h2>من الأرشيف</h2>
         </div>
-    </section>
+        <a class="btn btn--outline" href="archive.html">الأرشيف كامل</a>
+      </div>
 
-    <!-- BULLETINS -->
+      <div class="stories" data-archive-preview></div>
+    </div>
+  </section>
 
-    <section class="bulletins-section section" id="bulletins">
-        <div class="container">
+  <!-- من نحن -->
+  <section class="section section--paper">
+    <div class="container about-grid">
+      <div class="about-text">
+        <p class="kicker">من نحن</p>
+        <h2>نبض المدرسة الإعلامي</h2>
+        <p style="margin-top:0.7rem">
+          نحن اللجنة الإعلامية بالمدارس المصرية اليابانية بطور سيناء، نعمل على تغطية
+          الأنشطة والفعاليات المدرسية بصورة متميزة، ونسعى لتنمية مهارات الطلاب في
+          التصوير وكتابة الأخبار والإلقاء الصحفي والمونتاج، وتعزيز روح العمل الجماعي
+          والإبداع.
+        </p>
+        <a class="btn btn--outline" href="about.html">تعرّف على اللجنة</a>
+      </div>
 
-            <div class="section-heading">
-                <span>من قلب الحدث</span>
-                <h2>النشرات المصورة</h2>
-                <p>شاهد نشراتنا الإعلامية التي يقدمها طلاب المدرسة.</p>
-            </div>
-
-            <div class="bulletins-grid" id="bulletins-container">
-                <p class="loading-message">جاري تحميل النشرات...</p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ARCHIVE -->
-
-    <section class="archive-section section" id="archive">
-        <div class="container">
-
-            <div class="section-heading">
-                <span>ذاكرة المدرسة</span>
-                <h2>الأرشيف الإعلامي</h2>
-                <p>جميع أخبارنا وفعالياتنا السابقة في مكان واحد.</p>
-            </div>
-
-            <div class="archive-grid" id="archive-container">
-                <p class="loading-message">جاري تحميل الأرشيف...</p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- TEAM -->
-
-    <section class="team-section section">
-        <div class="container">
-
-            <div class="section-heading">
-                <span>فريق العمل</span>
-                <h2>تحت إشراف</h2>
-            </div>
-
-            <div class="supervisors">
-
-                <!-- مشرفة التوكاتسو -->
-
-                <div class="supervisor-card tokatsu-supervisor">
-
-                    <span class="tokatsu-badge">
-                        إشراف التوكاتسو
-                    </span>
-
-                    <div class="tokatsu-icon">✦</div>
-
-                    <h3>أ. ندى محمود</h3>
-
-                    <p>مشرفة توكاتسو للمرحلة الإعدادية</p>
-
-                </div>
-
-                <!-- مشرف اللجنة الإعلامية الأول -->
-
-                <div class="supervisor-card">
-
-                    <span class="supervisor-icon">✦</span>
-
-                    <h3>أ. أحمد سامي</h3>
-
-                    <p>مشرف اللجنة الإعلامية</p>
-
-                </div>
-
-                <!-- مشرف اللجنة الإعلامية الثاني -->
-
-                <div class="supervisor-card">
-
-                    <span class="supervisor-icon">✦</span>
-
-                    <h3>أ. مؤمن أمل</h3>
-
-                    <p>مشرف اللجنة الإعلامية</p>
-
-                </div>
-
-            </div>
-        </div>
-    </section>
+      <div class="supervisors" data-supervisors></div>
+    </div>
+  </section>
 
 </main>
 
-<!-- FOOTER -->
-
 <footer class="site-footer">
-    <div class="container">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <strong>نبض المدرسة</strong>
+        <small>EJS TUR-SINAI</small>
+        <p>المنصة الإعلامية للمدارس المصرية اليابانية بطور سيناء. نرصد أخبار المدرسة ونوثّق فعالياتها.</p>
+        <div class="hashtags" data-hashtags></div>
+        <p class="footer-meta" data-updated></p>
+      </div>
 
-        <h2>نبض المدرسة</h2>
-        <p>المدارس المصرية اليابانية – طور سيناء</p>
+      <div class="footer">
+        <h4>أقسام الموقع</h4>
+        <nav class="footer-links" aria-label="أقسام الموقع">
+          <a href="index.html">الرئيسية</a>
+          <a href="news.html">أخبار المدرسة</a>
+          <a href="bulletins.html">النشرات المصورة</a>
+          <a href="archive.html">الأرشيف</a>
+          <a href="about.html">عن اللجنة</a>
+        </nav>
+      </div>
 
-        <div class="footer-hashtags">
-            <span>#نبض_المدرسة</span>
-            <span>#EJS_TUR_SINAI</span>
-            <span>#اللجنة_الإعلامية</span>
-        </div>
-
-        <p class="copyright">
-            جميع الحقوق محفوظة ©
-            <span id="current-year">2026</span>
-            نبض المدرسة
+      <div class="footer">
+        <h4>اللجنة الإعلامية</h4>
+        <p style="font-size:0.9rem;line-height:1.85">
+          المرحلة الإعدادية — المدارس المصرية اليابانية بطور سيناء.
+          تغطية الأنشطة والفعاليات المدرسية.
         </p>
-
+      </div>
     </div>
+
+    <div class="footer-bottom">
+      <span>جميع الحقوق محفوظة © <span data-year>2027</span> نبض المدرسة</span>
+      <span>اللجنة الإعلامية · المرحلة الإعدادية</span>
+    </div>
+  </div>
 </footer>
 
+<script src="data.js"></script>
 <script src="script.js"></script>
-
 </body>
 </html>
