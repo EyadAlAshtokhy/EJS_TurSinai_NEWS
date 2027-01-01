@@ -747,6 +747,55 @@
     update();
   }
 
+  /* ---------- تهنئة العام الجديد ---------- */
+  function initNewYear() {
+    var host = $("[data-ny]");
+    if (!host) return;
+    var KEY = "ny2027-dismissed";
+    var dismissed = false;
+    try { dismissed = !!window.localStorage.getItem(KEY); } catch (e) { dismissed = false; }
+    if (dismissed) return;
+
+    host.hidden = false;
+    window.requestAnimationFrame(function () { host.classList.add("is-in"); });
+
+    var audio = $("[data-ny-audio]", host);
+    var playBtn = $("[data-ny-play]", host);
+    var closeBtn = $("[data-ny-close]", host);
+
+    if (playBtn && audio) {
+      playBtn.addEventListener("click", function () {
+        audio.volume = 0.75;
+        var attempt = audio.play();
+        playBtn.textContent = "بتشتغل ♪";
+        playBtn.disabled = true;
+        if (attempt && attempt.catch) {
+          attempt.catch(function () {
+            playBtn.textContent = "الموسيقى مش متاحة";
+          });
+        }
+      });
+      audio.addEventListener("error", function () {
+        if (playBtn) playBtn.hidden = true;
+      });
+    }
+
+    function dismiss() {
+      host.classList.remove("is-in");
+      window.setTimeout(function () { host.hidden = true; }, 320);
+      try { window.localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+      if (audio) { try { audio.pause(); } catch (e) {} }
+      document.removeEventListener("keydown", onKey);
+    }
+
+    function onKey(event) {
+      if (event.key === "Escape") dismiss();
+    }
+
+    if (closeBtn) closeBtn.addEventListener("click", dismiss);
+    document.addEventListener("keydown", onKey);
+  }
+
   /* ---------- التشغيل ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
@@ -761,6 +810,7 @@
     renderYear();
     renderTicker();
     renderAcademic();
+    initNewYear();
     initShare();
     initMotion();
     initSliders(document);

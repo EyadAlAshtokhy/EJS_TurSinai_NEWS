@@ -1337,3 +1337,106 @@ body { line-height: 1.82; }
   .story-note p { margin-bottom: 0.8rem; }
   .story-note { font-size: 0.92rem; line-height: 1.95; }
 }
+
+/* ---------- تهنئة العام الجديد ---------- */
+.ny {
+  position: relative;
+  background: linear-gradient(115deg, #06222f, #0a3d52 58%, #0d4b60);
+  color: #f2ece0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.ny[hidden] { display: none; }
+.ny::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(36, 166, 199, 0.26), transparent 55%),
+    radial-gradient(circle at 92% 90%, rgba(10, 61, 82, 0.5), transparent 60%);
+  pointer-events: none;
+}
+.ny-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding-block: 1.05rem 1.15rem;
+}
+.ny-spark {
+  flex: none;
+  font-size: 1.5rem;
+  color: var(--amber);
+  animation: nyPulse 3.2s ease-in-out infinite;
+}
+.ny-copy { flex: 1; min-width: 0; }
+.ny-kicker {
+  margin: 0 0 0.28rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--amber);
+  letter-spacing: 0.02em;
+}
+.ny h2 {
+  margin: 0 0 0.32rem;
+  font-size: clamp(1.02rem, 2.2vw, 1.3rem);
+  color: #fff;
+  line-height: 1.5;
+}
+.ny p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 68ch;
+}
+.ny-actions { display: flex; gap: 0.5rem; flex: none; }
+.ny-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  cursor: pointer;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.ny-play:hover { background: var(--accent-dark); transform: translateY(-1px); }
+.ny-play:disabled { opacity: 0.7; cursor: default; transform: none; }
+.ny-close {
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: transparent;
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.6rem 1rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.ny-close:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.6); }
+.ny.is-in .ny-inner { animation: nyIn 0.7s var(--ease) both; }
+@keyframes nyIn {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nyPulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.16); opacity: 1; }
+}
+@media (max-width: 760px) {
+  .ny-inner { flex-direction: column; align-items: stretch; gap: 0.75rem; padding-block: 0.95rem 1.05rem; }
+  .ny-spark { display: none; }
+  .ny-actions { width: 100%; }
+  .ny-play, .ny-close { flex: 1; justify-content: center; text-align: center; }
+  .ny p { font-size: 0.86rem; line-height: 1.9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-spark { animation: none; }
+  .ny.is-in .ny-inner { animation: none; }
+}
