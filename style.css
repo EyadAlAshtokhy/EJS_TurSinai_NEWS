@@ -1328,3 +1328,12 @@ body { line-height: 1.82; }
   .story--feature .story-body { grid-column: 1; grid-row: auto; }
   .story-note { font-size: 0.9rem; padding: 0.9rem 1rem; }
 }
+
+/* نص طويل: فقرات منفصلة ومقاس قراءة مريح */
+.story-note p { margin: 0 0 0.85rem; }
+.story-note p:last-child { margin-bottom: 0; }
+.story--feature.story--has-note .story-body { justify-content: center; }
+@media (max-width: 780px) {
+  .story-note p { margin-bottom: 0.8rem; }
+  .story-note { font-size: 0.92rem; line-height: 1.95; }
+}
