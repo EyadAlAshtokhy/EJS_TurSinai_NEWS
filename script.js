@@ -236,9 +236,13 @@
         (opts.share ? shareHTML() : "") +
       "</div>";
 
-    var note = item.note
-      ? '<p class="story-note">' + esc(item.note) + "</p>"
+    var noteParas = Array.isArray(item.note) ? item.note : (item.note ? [item.note] : []);
+    var note = noteParas.length
+      ? '<div class="story-note">' + noteParas.map(function (par) {
+          return "<p>" + esc(par) + "</p>";
+        }).join("") + "</div>"
       : "";
+    if (note) classes += " story--has-note";
 
     return (
       '<article class="' + classes + '">' +
